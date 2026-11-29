@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DUELYAJ</title>
+  
+  <!-- Default Icon -->
+  <link rel="icon" href="favicon-96x96.png">
+  <!-- Default Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=MedievalSharp&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- Pages Stylesheets -->
+  <link rel="stylesheet" href="./stylesheets/pages/00_page_game.css">
+  <link rel="stylesheet" href="./stylesheets/pages/01_page_initscreen.css">
+  <link rel="stylesheet" href="./stylesheets/pages/02_page_menu.css">
+  <link rel="stylesheet" href="./stylesheets/pages/03_page_play.css">
+  <link rel="stylesheet" href="./stylesheets/pages/04_page_loadout.css">
+  <link rel="stylesheet" href="./stylesheets/pages/05_page_battle_stage1.css">
+  <link rel="stylesheet" href="./stylesheets/pages/06_page_battle_stage2.css">
+   <link rel="stylesheet" href="./stylesheets/pages/07_page_results.css">
+  <!-- Modal Stylesheets -->
+  <link rel="stylesheet" href="./stylesheets/modals/modal_wiki.css">
+  <link rel="stylesheet" href="./stylesheets/modals/modal_settings.css">
+  <link rel="stylesheet" href="./stylesheets/modals/modal_unit_info.css">
+  <link rel="stylesheet" href="./stylesheets/modals/modal_logs.css">
+  <link rel="stylesheet" href="./stylesheets/modals/modal_tutorial.css">
+</head>
+<body>
+
+  <!-- Fullscreen Animated Background Canvas -->
+  <canvas id="bg-particle-canvas"></canvas>
+
+  <!-- Primary Game Engine Viewport (Marked 'inert' when any modal opens) -->
+  <div id="game-wrapper" class="game-wrapper">
+
+    <!-- INITSCREEN PAGE -->
+    <section id="initscreen-page" class="initscreen-container w-full h-full flex flex-col items-center justify-center p-6 text-center z-10 relative">
+      <div class="initscreen-content w-full max-w-xs flex flex-col items-center">
+        <!-- Presenter Subtitle -->
+        <div class="initscreen-subtitle text-[10px] uppercase tracking-[0.25em] text-[#c89d38]/70 mb-2 font-semibold"></div>
+        
+        <!-- Main Game Title -->
+        <h1 class="initscreen-title text-4xl font-extrabold tracking-wider text-[#e2b755] drop-shadow-md mb-6 font-medieval">
+          DUELYAJ
+        </h1>
+        
+        <!-- Loading Bar Track & Progress Fill -->
+        <div class="loading-track-wrapper w-full bg-[#120a06] border border-[#c89d38]/30 rounded-full h-3 p-0.5 mb-2 shadow-inner overflow-hidden">
+          <div id="loading-bar" class="loading-bar-fill bg-gradient-to-r from-[#c89d38] to-[#f3d078] h-full rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+        </div>
+        
+        <!-- Loading Status Text -->
+        <div id="loading-text" class="loading-status-text text-xs text-[#c89d38]/80 font-mono tracking-tight">
+          Loading assets...
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU PAGE -->
+    <section id="menu-page" class="menu-container hidden" style="display: none;">
+      <div class="menu-content">
+        <header class="menu-header">
+          <h1 class="menu-title">DUELYAJ</h1>
+        </header>
+
+        <nav class="menu-actions" aria-label="Main Menu Navigation">
+          <button id="btn-play" class="btn-menu btn-primary" type="button">
+            <span class="btn-text">PLAY</span>
+          </button>
+          <button id="btn-loadout" class="btn-menu btn-secondary" type="button">
+            <span class="btn-text">LOADOUT</span>
+          </button>
+          <button id="btn-wiki" class="btn-menu btn-secondary" type="button">
+            <span class="btn-text">WIKI</span>
+          </button>
+          <button id="btn-settings" class="btn-menu btn-secondary" type="button">
+            <span class="btn-text">SETTINGS</span>
+          </button>
+           <button id="btn-how-to-play" class="btn-menu btn-tutorial" type="button">
+            <span class="btn-text">TUTORIAL</span>
+          </button>
+        </nav>
+
+        <footer class="menu-footer">
+          <span class="version-tag">VERSION 0.01.0</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- PLAY PAGE -->
+    <div id="play-modal-overlay" class="play-modal-overlay hidden" aria-hidden="true" inert>
+      <div class="play-modal-backdrop" id="play-modal-backdrop"></div>
+      
+      <div class="match-setup-card">
+        <!-- Close Button (Maintains top-right absolute positioning) -->
+        <button id="btn-close-play" class="modal-close-btn" aria-label="Close modal">&times;</button>
+
+        <!-- Header -->
+        <h2 class="setup-title text-center">MATCH SETUP</h2>
+
+        <!-- Your Loadout Strategy -->
+        <div class="setup-section">
+          <h3 class="setup-section-label text-center">YOUR LOADOUT STRATEGY</h3>
+          <div class="strategy-toggle-group">
+            <button type="button" class="btn-strategy active" data-strategy-type="user" data-value="randomized">RANDOMIZED</button>
+            <button type="button" class="btn-strategy" data-strategy-type="user" data-value="customized">USE LOADOUT</button>
+          </div>
+        </div>
+
+        <!-- Enemy Loadout Strategy -->
+        <div class="setup-section">
+          <h3 class="setup-section-label text-center">ENEMY LOADOUT STRATEGY</h3>
+          <div class="strategy-toggle-group">
+            <button type="button" class="btn-strategy active" data-strategy-type="enemy" data-value="randomized">RANDOMIZED</button>
+            <button type="button" class="btn-strategy" data-strategy-type="enemy" data-value="customized">USE LOADOUT</button>
+          </div>
+        </div>
+
+        <!-- Start Battle Button -->
+        <div class="setup-actions text-center">
+          <button id="btn-start-battle" class="btn-start-battle">START BATTLE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOADOUT PAGE -->
+    <div id="loadout-modal" class="loadout-modal-overlay hidden" hidden>
+      <div class="loadout-modal-backdrop" id="loadout-modal-backdrop"></div>
+      <div class="loadout-card">
+        
+        <!-- Header: Player Name -->
+        <div class="loadout-header">
+          <label id="loadout-label" class="loadout-label" for="player-name-input">YOUR NAME:</label>
+          <input type="text" id="player-name-input" class="loadout-input" value="Commander" maxlength="16" autocomplete="off" />
+        </div>
+
+        <!-- Section 1: Active Deck Units (Fixed 8 Slots) -->
+        <div class="loadout-section">
+          <div class="loadout-section-header">
+            <span id="loadout-section-title" class="loadout-section-title">YOUR ACTIVE DECK UNITS</span>
+            <span class="loadout-deck-count" id="deck-count-display">(8/8)</span>
+          </div>
+          <div class="loadout-grid active-deck-grid" id="active-deck-grid">
+            <!-- Dynamically generated by JS (Always 8 slots) -->
+          </div>
+        </div>
+
+        <!-- Section 2: Units Selection Pool (Dynamic N Slots) -->
+        <div class="loadout-section">
+          <div class="loadout-section-header">
+            <span class="loadout-section-title">UNITS SELECTION:</span>
+            <div class="loadout-hint">
+              <span class="hint-action">Click the slot and the desired unit to insert</span>
+              <span class="hint-divider">|</span>
+              <span class="hint-action">Tap <span class="hint-question">?</span> for info</span>
+            </div>
+          </div>
+          <div class="loadout-grid pool-grid" id="unit-pool-grid">
+            <!-- Dynamically generated by JS from units list -->
+          </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="loadout-actions-bar">
+          <button id="btn-loadout-save" type="button" class="btn-loadout-primary"> SAVE & CLOSE </button>
+          <button id="btn-loadout-randomize" type="button" class="btn-loadout-secondary">RANDOMIZE </button>
+          <button id="btn-loadout-switch" type="button" class="btn-loadout-secondary"> ENEMY'S LOADOUT </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BATTLE STAGE 1 PAGE -->
+    <section id="battle-stage1-page" class="battle-stage1-container hidden">
+      <div class="battle-stage1-card">
+
+        <!-- ENEMY / ENEMY HAND & STATUS -->
+        <div class="stage1-section-header">
+          <div class="hand-label">ENEMY HAND:</div>
+          <div id="enemy-hand-container" class="hand-grid">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+
+        <div class="player-status-bar enemy-status">
+          <span id="enemy-name" class="player-name">THE ENEMY</span>
+          <div id="enemy-lives" class="lives-container">
+            <!-- Heart icons rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- SELECTION STAGE TIMER & PROGRESS BAR -->
+        <div class="timer-stage-wrapper">
+          <div class="timer-header">
+            <span class="timer-label">SELECTION STAGE:</span>
+            <span id="stage1-timer-text" class="timer-countdown">172s</span>
+          </div>
+          <div class="timer-track">
+            <div id="stage1-timer-bar" class="timer-progress-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <!-- ARENA LANE SLOTS -->
+      <div class="arena-wrapper" id="arena-wrapper">
+        
+        <!-- Corner Accents -->
+        <span class="arena-corner top-left"></span>
+        <span class="arena-corner top-right"></span>
+        <span class="arena-corner bottom-left"></span>
+        <span class="arena-corner bottom-right"></span>
+
+        <div class="arena-header">
+          <span class="arena-title">BATTLEFIELD FORMATION</span>
+          <span class="arena-subtitle">FRONT FACES ENEMY</span>
+        </div>
+
+        <div class="arena-lanes-grid">
+          
+          <!-- LEFT LANE -->
+          <div class="lane-column">
+            <div class="lane-header">
+              <span class="lane-badge">LEFT LANE</span>
+            </div>
+            <div class="lane-slots">
+              <!-- FRONT -->
+              <div id="slot-left-front" class="arena-slot slot-frontline" data-slot="left-front">
+                <div class="slot-placeholder">
+                  <span class="slot-label">LEFT FRONT</span>
+                  <span class="slot-sublabel">SLOT</span>
+                </div>
+              </div>
+              <!-- BACK -->
+              <div id="slot-left-back" class="arena-slot slot-backline" data-slot="left-back">
+                <div class="slot-placeholder">
+                  <span class="slot-label">LEFT BACK</span>
+                  <span class="slot-sublabel">SLOT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CENTRAL DIVIDER -->
+          <div class="arena-divider" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-icon">⚔</span>
+            <span class="divider-line"></span>
+          </div>
+
+          <!-- RIGHT LANE -->
+          <div class="lane-column">
+            <div class="lane-header">
+              <span class="lane-badge">RIGHT LANE</span>
+            </div>
+            <div class="lane-slots">
+              <!-- FRONT -->
+              <div id="slot-right-front" class="arena-slot slot-frontline" data-slot="right-front">
+                <div class="slot-placeholder">
+                  <span class="slot-label">RIGHT FRONT</span>
+                  <span class="slot-sublabel">SLOT</span>
+                </div>
+              </div>
+              <!-- BACK -->
+              <div id="slot-right-back" class="arena-slot slot-backline" data-slot="right-back">
+                <div class="slot-placeholder">
+                  <span class="slot-label">RIGHT BACK</span>
+                  <span class="slot-sublabel">SLOT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+        <!-- PLAYER HAND & STATUS -->
+        <div class="stage1-section-footer">
+          <div class="hand-header-row">
+            <div id="stage1-instruction-text" class="hand-label instruction-label">YOUR HAND — Select a unit from your hand to deploy</div>
+            <div id="stage1-deploy-badge" class="deploy-counter-badge">0 / 2 DEPLOYED</div>
+          </div>
+          <div id="user-hand-container" class="hand-grid">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+
+        <div class="player-status-bar user-status">
+          <span id="user-name" class="player-name">THE HUMAN</span>
+          <div id="user-lives" class="lives-container">
+            <!-- Heart icons rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- CONTROL ACTION BUTTONS -->
+        <div class="stage1-controls-bar">
+          <button id="btn-stage1-logs" class="btn-stage1 btn-gold">LOGS</button>
+          <button id="btn-stage1-ready" class="btn-stage1 btn-ready" disabled>READY</button>
+          <button id="btn-stage1-settings" class="btn-stage1 btn-gold">SETTINGS</button>
+        </div>
+
+        <!-- Waiting Modal / Overlay -->
+      <div id="arena-wait-overlay" class="wait-overlay hidden">
+        <div class="wait-modal-card">
+          <div class="spinner-ring"></div>
+          <div class="wait-modal-text">PREPARING THE ARENA...</div>
+        </div>
+      </div>
+
+      </div>
+    </section>
+
+    <!-- BATTLE STAGE 2 PAGE -->
+    <section id="battle-stage2-page" class="battle-stage2-container hidden" style="display: none;">
+      <!-- Fade Overlay Container -->
+      <div id="battle-stage2-fade-overlay" class="battle-stage2-fade-overlay"></div>
+      <!-- Blood Damage Overlay -->
+      <div id="blood-damage-overlay" class="blood-damage-overlay"></div>
+
+      <div class="battle-stage2-card">
+        
+        <!-- Enemy HUD -->
+        <header class="hud-header enemy-hud">
+          <div class="hud-top-row">
+            <span id="enemy-name" class="player-name-title enemy-title">SOVEREIGN IGNIS</span>
+            <div id="enemy-hearts-indicator" class="hearts-container enemy-hearts">
+            </div>
+          </div>
+          <div class="damage-zone-container">
+            <div class="damage-zone-labels">
+              <span class="zone-label enemy-label">ENEMY DAMAGE ZONE</span>
+              <span id="enemy-life-text" class="life-text">1000 / 1000</span>
+            </div>
+            <div class="life-bar-track">
+              <div id="enemy-life-bar" class="life-bar-fill enemy-fill" style="width: 100%;"></div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Central Tactical Arena Grid Canvas Container -->
+        <div class="arena-container">
+          <!-- Layer 1: Background & Static Grid (Drawn ONCE on init) -->
+          <canvas id="arena-layout-canvas" class="arena-canvas static-layer"></canvas>
+          <!-- Layer 2: Units, FX, Projectiles (Dynamic Battle Layer) -->
+          <canvas id="arena-battle-canvas" class="arena-canvas dynamic-layer"></canvas>
+        </div>
+
+        <!-- User HUD -->
+        <header class="hud-header user-hud">
+          <div class="damage-zone-container">
+            <div class="damage-zone-labels">
+              <span class="zone-label user-label">YOUR DAMAGE ZONE</span>
+              <span id="user-life-text" class="life-text">1000 / 1000</span>
+            </div>
+            <div class="life-bar-track">
+              <div id="user-life-bar" class="life-bar-fill user-fill" style="width: 100%;"></div>
+            </div>
+          </div>
+          <div class="hud-bottom-row">
+            <span id="user-name" class="player-name-title user-title">COMMANDER</span>
+            <div id="user-hearts-indicator" class="hearts-container user-hearts">
+            </div>
+          </div>
+        </header>
+
+        <!-- Control Bar Footer -->
+        <footer class="battle-stage2-controls">
+          <button id="btn-stage2-logs" class="stage2-btn">LOGS</button>
+          <button id="btn-stage2-settings" class="stage2-btn">SETTINGS</button>
+        </footer>
+
+      </div>
+    </section>
+
+    <!-- RESULTS PAGE -->
+    <section id="results-page" class="results-container hidden" style="display: none;">
+      <div class="results-content">
+        
+        <!-- Header Section -->
+        <header class="results-header">
+          <h1 id="results-outcome-title" class="results-title defeat">
+            <!-- Dynamically rendered (e.g., DEFEAT!) -->
+          </h1>
+          <p id="results-flavor-text" class="results-flavor-text">
+            <!-- Dynamically rendered (e.g., YOUR ARMY WAS OVERWHELMED.) -->
+          </p>
+        </header>
+
+        <!-- Summary Stats Card -->
+        <div class="results-stats-card">
+          <div id="results-stats-list" class="stats-list">
+            <!-- Dynamically populated stat rows -->
+          </div>
+        </div>
+
+        <!-- Footer Action -->
+        <footer class="results-actions">
+          <button id="btn-results-back-menu" class="btn-results-primary" type="button">
+            BACK TO MENU
+          </button>
+        </footer>
+
+      </div>
+    </section>
+
+    <!-- MODAL: WIKI -->  
+    <div id="wiki-modal" class="wiki-modal-overlay hidden" hidden role="dialog" aria-modal="true" aria-labelledby="wiki-title">  
+      <div class="wiki-modal-backdrop" id="wiki-modal-backdrop"></div>  
+      
+      <div class="wiki-modal-container">  
+        <!-- Header Section -->  
+        <header class="wiki-modal-header">   
+          <div class="wiki-header-title-group">   
+            <h2 id="wiki-title" class="wiki-title">COMPENDIUM & WIKI</h2>   
+            <span class="wiki-subtitle">Tactical Reference & Codex</span>   
+          </div>   
+          
+          <button id="wiki-close-btn" class="wiki-close-btn" aria-label="Close Wiki Modal">&times;</button>   
+        </header>  
+      
+        <!-- Body Section with Sidebar Navigation and Content Display -->  
+        <div class="wiki-modal-body">  
+          <!-- Sidebar Navigation -->  
+          <nav class="wiki-sidebar">  
+            <select id="wiki-tab-select" class="wiki-tab-select" aria-label="Select Wiki Category">
+              <option value="roles" selected>🛡️ Class Roles</option>
+              <option value="stats">📊 Unit Stats</option>
+              <option value="mechanics">📜 Combat Mechanics</option>
+              <option value="statuses">✨ Status Effects & CC</option>
+            </select>
+          </nav>  
+      
+          <!-- Main Content Viewport -->  
+          <main class="wiki-content-area">
+            <!-- Tab Panel 1: Class Roles -->
+            <div id="wiki-tab-roles" class="wiki-tab-panel">
+              <div class="wiki-card">
+                <h3 class="text-tank">Tank</h3>
+                <p>High HP and high <code>defense</code> frontline units designed to absorb enemy attacks, hold lane positioning, and project shields or aura buffs to team allies.</p>
+              </div>
+              <div class="wiki-card">
+                <h3 class="text-dps">Bruiser</h3>
+                <p>Balanced melee combatants combining solid durability with sustained close-quarters physical damage, self-sustain, and crowd control.</p>
+              </div>
+              <div class="wiki-card">
+                <h3 class="text-support">Artillery</h3>
+                <p>High-damage ranged specialists executing physical or elemental area-of-effect attacks from backline slots, reliant on frontline protection due to lower durability.</p>
+              </div>
+              <div class="wiki-card">
+                <h3 class="text-support">Summoner</h3>
+                <p>Strategic tacticians who spawn allied entities (skeletons, pets, or totems) onto the field to absorb hits and pressure enemy lanes.</p>
+              </div>
+            </div>
+
+            <!-- Tab Panel 2: Unit Stats -->
+            <div id="wiki-tab-stats" class="wiki-tab-panel hidden" hidden>
+              <div class="wiki-card">
+                <h3>Max Health (<code>health_max</code>)</h3>
+                <p>Total hit points determining unit survival. Reaching 0 results in unit elimination.</p>
+              </div>
+              <div class="wiki-card">
+                <h3>Defense (<code>defense</code>)</h3>
+                <p>Core armor and mitigation value reducing all incoming physical and spell damage.</p>
+              </div>
+              <div class="wiki-card">
+                <h3>Attack Damage (<code>attack_damage</code>)</h3>
+                <p>Base damage value dealt by unit basic attacks and ability scaling formulas.</p>
+              </div>
+              <div class="wiki-card">
+                <h3>Attack Speed (<code>attack_speed</code>)</h3>
+                <p>The rate of basic attacks executed per second.</p>
+              </div>
+              <div class="wiki-card">
+                <h3>Attack Range (<code>attack_range</code>)</h3>
+                <p>Distance in grid tiles required to acquire and engage targets (&le; 1 for Melee, &gt; 1 for Ranged).</p>
+              </div>
+              <div class="wiki-card">
+                <h3>Target Count (<code>attack_target_count</code>)</h3>
+                <p>Maximum number of simultaneous targets struck per basic attack tick (e.g., 1 for single-target, &gt; 1 for cleave).</p>
+              </div>
+              <div class="wiki-card">
+                <h3>Allowed Targets (<code>attack_target_allowed</code>)</h3>
+                <p>Targeting filters specifying valid entity types (e.g., <code>'anything'</code>).</p>
+              </div>
+              <div class="wiki-card">
+                <h3>Movement Speed (<code>movespeed</code>)</h3>
+                <p>Navigation velocity (pixels/sec) across the 1000x1250 virtual battlefield.</p>
+              </div>
+              <div class="wiki-card">
+                <h3> Ability Cooldowns</h3>
+                <p>Time delay (seconds) before a unit ability can be recast. (Note: The game does NOT use Mana/Energy resources).</p>
+              </div>
+              <div class="wiki-card">
+                <h3> Hidden Engine Stats</h3>
+                <p>Attributes like <strong>Tenacity</strong> (crowd control duration reduction %) operate dynamically within the <code>EngineStatus</code> system and are not listed in standard <code>main_stats</code>.</p>
+              </div>
+            </div>
+
+            <!-- Tab Panel 3: Combat Mechanics & Engine Rules -->
+            <div id="wiki-tab-mechanics" class="wiki-tab-panel hidden" hidden>
+              <div class="wiki-card">
+                <h3>Arena Grid & Lanes</h3>
+                <p>1000x1250 virtual coordinate space divided into Left and Right Lanes (Frontline & Backline slots). Features repulsive separation to prevent unit overlap and forced CC navigation (Charm pulls towards caster; Fear forces retreat).</p>
+              </div>
+              <div class="wiki-card">
+                <h3>Targeting Priority</h3>
+                <p>Units lock onto targets in their assigned lane, prioritizing frontline enemies before backline targets unless overridden by Taunts or stealth flanks.</p>
+              </div>
+              <div class="wiki-card wiki-formula-card">
+                <h3>Defense Mitigation Formula</h3>
+                <p><code>Mitigated Damage = Raw Damage * (100 / (100 + Defense))</code></p>
+              </div>
+              <div class="wiki-card wiki-formula-card">
+                <h3>Critical Strike Formula</h3>
+                <p><code>Net Critical Damage = Raw Damage * Critical Multiplier (Default: 1.5x)</code></p>
+              </div>
+              <div class="wiki-card">
+                <h3>Shielding & Undying</h3>
+                <p>Shields absorb damage before <code>health_current</code> is reduced. Undying effects cap lethal damage to 1 HP for the active duration.</p>
+              </div>
+              <div class="wiki-card">
+                <h3>Projectile Types</h3>
+                <p>Supports Linear, Homing, Lobbed, Piercing, and Orbital trajectory profiles.</p>
+              </div>
+              <div class="wiki-card">
+                <h3>Stage Breach</h3>
+                <p>Wiping all defender units in a lane allows remaining attacker damage to breach directly into player life totals.</p>
+              </div>
+            </div>
+
+            <!-- Tab Panel 4: Status Effects & CC -->
+            <div id="wiki-tab-statuses" class="wiki-tab-panel hidden" hidden>
+              <div class="wiki-card">
+                <h3> Hard CC</h3>
+                <p>Status effects that restrict action or force movement:</p>
+                <ul>
+                  <li><strong>Stun:</strong> Locks movement and actions.</li>
+                  <li><strong>Freeze:</strong> Traps target in ice, breaks on heavy damage.</li>
+                  <li><strong>Taunt:</strong> Forces target to focus attacks on the caster.</li>
+                  <li><strong>Charm:</strong> Forces movement toward the caster.</li>
+                  <li><strong>Fear:</strong> Forces movement away from the caster.</li>
+                </ul>
+              </div>
+              <div class="wiki-card">
+                <h3>Soft CC & Debuffs</h3>
+                <p>Status effects that weaken stats or specific capabilities:</p>
+                <ul>
+                  <li><strong>Silence:</strong> Disables ability triggers.</li>
+                  <li><strong>Slow:</strong> Reduces <code>movespeed</code> and <code>attack_speed</code>.</li>
+                  <li><strong>Root:</strong> Prevents movement while permitting basic attacks.</li>
+                  <li><strong>Defense Shred:</strong> Reduces <code>defense</code> percentage.</li>
+                </ul>
+              </div>
+              <div class="wiki-card">
+                <h3>Buffs</h3>
+                <p>Positive combat modifiers and protective barriers:</p>
+                <ul>
+                  <li><strong>Shield:</strong> Absorbs damage before health is reduced.</li>
+                  <li><strong>Aegis:</strong> Negates incoming hit payloads.</li>
+                  <li><strong>Undying:</strong> Prevents death, capping damage to leave target at 1 HP.</li>
+                  <li><strong>Regeneration:</strong> Heals HP per tick over time.</li>
+                  <li><strong>Defense Multiplier:</strong> Scales unit <code>defenseMult</code> value.</li>
+                </ul>
+              </div>
+              <div class="wiki-card wiki-formula-card">
+                <h3>Tenacity Mitigation (Hidden Stat)</h3>
+                <p><code>Effective CC Duration = Base Duration * (1 - Tenacity%)</code></p>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: SETTINGS -->
+    <div id="settings-modal" class="modal-overlay hidden" hidden role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-backdrop" id="settings-modal-backdrop"></div>
+      
+      <div class="settings-card parchment-container">
+        <!-- Header -->
+        <header class="settings-header">
+          <h2 id="settings-modal-title" class="settings-title">Game Settings</h2>
+          <button id="btn-close-settings" class="btn-close-icon" aria-label="Close Settings">&times;</button>
+        </header>
+
+        <div class="settings-body">
+          <!-- Audio Settings Group -->
+          <fieldset class="settings-group">
+            <legend class="settings-group-title">Audio & Sound</legend>
+            
+            <div class="setting-row">
+              <label for="setting-master-volume" class="setting-label">Master Volume</label>
+              <div class="setting-control">
+                <input type="range" id="setting-master-volume" class="range-slider" min="0" max="100" value="80">
+                <span id="val-master-volume" class="setting-value">80%</span>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <label for="setting-bgm-volume" class="setting-label">Music (BGM)</label>
+              <div class="setting-control">
+                <input type="range" id="setting-bgm-volume" class="range-slider" min="0" max="100" value="70">
+                <span id="val-bgm-volume" class="setting-value">70%</span>
+              </div>
+            </div>
+
+            <div class="setting-row setting-toggle-row">
+              <label for="setting-mute-all" class="setting-label">Mute All Audio</label>
+              <input type="checkbox" id="setting-mute-all" class="toggle-checkbox">
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- FORFEIT MATCH BUTTON (Placed above Reset & Save) -->
+        <button 
+          id="btn-forfeit-match" 
+          class="btn-forfeit hidden"
+          type="button">
+          FORFEIT MATCH
+        </button>
+
+        <!-- Footer Controls -->
+        <footer class="settings-footer">
+          <button id="btn-save-close-settings" class="btn-primary">Save & Close</button>
+          <button id="btn-reset-settings" class="btn-secondary">Reset Defaults</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- UNIT INFO MODAL OVERLAY -->
+  <div id="unit-modal-overlay" class="unit-modal-overlay hidden" aria-hidden="true" role="dialog" aria-labelledby="unit-name" aria-modal="true">
+    <div class="unit-modal-backdrop" id="unit-modal-backdrop"></div>
+    <div class="unit-modal-card">
+      <!-- Crimson Close Button -->
+      <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      
+      <!-- HEADER SECTION -->
+      <header class="modal-header">
+        <div class="unit-icon-frame">
+          <span id="unit-icon-symbol" class="unit-icon-symbol">&#128737;&#65039;</span>
+        </div>
+        <div class="unit-header-content">
+          <h2 id="unit-name" class="unit-title">PALADIN</h2>
+          <div id="unit-role" class="unit-role">TANK</div>
+          <p id="unit-description" class="unit-description">
+            A stalwart holy knight that anchors the frontline with heavy armor and projects Aegis of Light to shield itself from damage.
+          </p>
+        </div>
+      </header>
+
+      <!-- FLEXIBLE STATS GRID (Populated Dynamically) -->
+      <div id="unit-stats-grid" class="unit-stats-grid"></div>
+      <!-- ABILITY INFO -->
+      <div id="unit-ability-container" class="unit-ability-container"></div>
+    </div>
+  </div>
+
+    <!-- BATTLE DATABASE LOGS MODAL -->
+  <div id="battle-log-modal" class="log-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="log-modal-title" hidden>
+    <div class="log-modal-backdrop" id="log-modal-backdrop"></div>
+    <div class="log-modal-card">
+      <header class="log-modal-header">
+        <h2 id="log-modal-title" class="log-modal-title">BATTLE DATABASE LOGS</h2>
+        <button id="btn-close-log-modal" class="log-modal-close-btn" aria-label="Close Battle Database Logs">
+          ✕
+        </button>
+      </header>
+      <main class="log-viewport">
+        <ul id="log-list" class="log-list">
+          <!-- Log entries populated dynamically via modal_logs.js -->
+        </ul>
+      </main>
+    </div>
+  </div>
+
+    <!-- INTERACTIVE TUTORIAL OVERLAY -->
+  <div id="tutorial-overlay" class="tutorial-overlay hidden" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="tutorial-step-title">
+    <div id="tutorial-spotlight" class="tutorial-spotlight"></div>
+    <div id="tutorial-spotlight-secondary" class="tutorial-spotlight-secondary hidden" hidden></div>
+    <div id="tutorial-card" class="tutorial-card">
+      <div class="tutorial-card-header">
+        <span id="tutorial-phase-badge" class="tutorial-phase-badge">PHASE 1: LOADOUT</span>
+        <span id="tutorial-step-counter" class="tutorial-step-counter">1 / 10</span>
+      </div>
+      <h3 id="tutorial-step-title" class="tutorial-step-title">WELCOME COMMANDER</h3>
+      <p id="tutorial-step-body" class="tutorial-step-body"></p>
+      <div id="tutorial-action-hint" class="tutorial-action-hint"></div>
+      <div class="tutorial-card-footer">
+        <button id="btn-tutorial-skip" type="button" class="btn-tutorial-secondary">EXIT TUTORIAL</button>
+        <button id="btn-tutorial-next" type="button" class="btn-tutorial-primary">NEXT</button>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+  <script src="game.js"></script>
+  
+</body>
+</html>
