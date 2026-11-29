@@ -247,8 +247,8 @@
   transform: scale(0.96) translateY(0);
 }
 
-/* Tutorial / How-To-Play button (#btn-how-to-play / .btn-menu.btn-tutorial) */
-#btn-how-to-play,
+/* Tutorial button (#btn-tutorial / .btn-menu.btn-tutorial) */
+#btn-tutorial,
 .btn-menu.btn-tutorial {
   /* Sizing & Box Model */
   padding: 1.25cqh 3.5cqw;
@@ -267,8 +267,8 @@
 }
 
 /* Hover feedback state: Brightens crimson gradient and retains gold typography */
-#btn-how-to-play:hover,
-#btn-how-to-play:hover .btn-text,
+#btn-tutorial:hover,
+#btn-tutorial:hover .btn-text,
 .btn-menu.btn-tutorial:hover,
 .btn-menu.btn-tutorial:hover .btn-text {
   /* Typography */
@@ -276,7 +276,7 @@
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
-#btn-how-to-play:hover,
+#btn-tutorial:hover,
 .btn-menu.btn-tutorial:hover {
   /* Visuals & Borders */
   background: linear-gradient(180deg, #c92424 0%, #851414 100%);
@@ -291,7 +291,7 @@
 }
 
 /* Active press feedback state: Deepens crimson fill and scales down slightly */
-#btn-how-to-play:active,
+#btn-tutorial:active,
 .btn-menu.btn-tutorial:active {
   /* Typography */
   color: var(--text-gold, #e2b755);
